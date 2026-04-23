@@ -1,0 +1,49 @@
+<div class="gallery-container">
+  <div class="header">
+    <div class="header-left">
+      <h1>Gallery</h1>
+      <span class="stat">{{ photos().length }} photos · {{ totalLikes() }} likes</span>
+    </div>
+
+    <button class="btn-primary" *ngIf="auth.isLoggedIn"
+      (click)="showForm.set(!showForm())">
+      {{ showForm() ? 'cancel' : '+ add photo' }}
+    </button>
+  </div>
+
+  <div class="error-banner" *ngIf="error()">{{ error() }}</div>
+
+  <div class="form-container" *ngIf="showForm() && auth.isLoggedIn">
+    <h2>New photo</h2>
+
+    <div class="form-fields">
+      <input [(ngModel)]="newTitle" placeholder="Title" />
+      <input [(ngModel)]="newUrl" placeholder="Image URL" />
+    </div>
+
+    <div class="form-preview" *ngIf="newUrl">
+      <img [src]="newUrl" alt="preview" />
+    </div>
+
+    <button class="btn-primary" (click)="add()"
+      [disabled]="!newUrl.trim() || !newTitle.trim()">
+      add
+    </button>
+  </div>
+
+  <p class="loading" *ngIf="loading()">loading photos...</p>
+
+  <div class="grid" *ngIf="!loading() && hasPhotos()">
+    <app-photo-card
+      *ngFor="let photo of photos(); trackBy: trackById"
+      [photo]="photo"
+      [currentUser]="auth.userSignal()"
+      (onLike)="like($event)"
+      (onDelete)="delete($event)"
+    ></app-photo-card>
+  </div>
+
+  <div class="empty" *ngIf="!loading() && !hasPhotos() && !error()">
+    <p>No photos yet.</p>
+  </div>
+</div>

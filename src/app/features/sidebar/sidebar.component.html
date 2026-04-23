@@ -1,0 +1,28 @@
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="logo">Gallery</span>
+  </div>
+
+  <div class="session" *ngIf="!auth.isLoggedIn">
+    <p class="session-label">Log in</p>
+
+    <input
+      [(ngModel)]="inputName"
+      placeholder="your name..."
+      (keyup.enter)="login()"
+    />
+
+    <button class="btn-login" (click)="login()" [disabled]="!inputName.trim()">
+      log in
+    </button>
+  </div>
+
+  <div class="user-info" *ngIf="auth.isLoggedIn">
+    <div class="avatar">{{ auth.user[0].toUpperCase() }}</div>
+    <span class="user-name">{{ auth.user }}</span>
+
+    <button class="btn-logout" (click)="auth.logout()">
+      log out
+    </button>
+  </div>
+</aside>

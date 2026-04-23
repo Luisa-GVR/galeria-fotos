@@ -1,0 +1,29 @@
+<div class="card">
+  <div class="image-wrapper">
+    <img *ngIf="!imageError" [src]="photo.url" [alt]="photo.title" (error)="handleImageError()" />
+    <div *ngIf="imageError" class="image-error">image not available</div>
+    <span class="author-badge" *ngIf="isMine">yours</span>
+  </div>
+
+  <div class="card-body">
+    <h3 class="title">{{ photo.title }}</h3>
+    <span class="author">by {{ photo.author }}</span>
+
+    <div class="actions">
+      <button
+        class="btn-like"
+        [class.liked]="alreadyLiked"
+        [class.disabled]="!canLike"
+        [title]="likeTooltip"
+        (click)="like()"
+        [disabled]="!canLike"
+      >
+        {{ alreadyLiked ? '♥' : '♡' }} {{ photo.likes }}
+      </button>
+
+      <button class="btn-delete" *ngIf="isMine" (click)="delete()">
+        delete
+      </button>
+    </div>
+  </div>
+</div>

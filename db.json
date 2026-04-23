@@ -1,0 +1,15 @@
+{
+  "photos": [
+    {
+      "title": "Elefante",
+      "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVlmWueUsfk-7eDhFEOyKZAUkQVLj2fpWqSw&s",
+      "author": "Luisa",
+      "likes": 1,
+      "likedBy": [
+        "AntiLuisa"
+      ],
+      "id": "X8BUnc4JB44"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
